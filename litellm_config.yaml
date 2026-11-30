@@ -1,0 +1,38 @@
+model_list:
+  - model_name: banking-demo
+    litellm_params:
+      model: openai/gpt-4o-mini
+      api_key: not-a-real-provider-key
+      mock_response: "Banking response from Deployment A. No AI provider was called."
+    model_info:
+      id: banking-deployment-a
+
+  - model_name: banking-demo
+    litellm_params:
+      model: openai/gpt-4o-mini
+      api_key: not-a-real-provider-key
+      mock_response: "Banking response from Deployment B. No AI provider was called."
+    model_info:
+      id: banking-deployment-b
+
+  - model_name: risk-demo
+    litellm_params:
+      model: openai/gpt-4o-mini
+      api_key: not-a-real-provider-key
+      mock_response: "This is a simulated risk-team response. No AI provider was called."
+
+  - model_name: failover-demo
+    litellm_params:
+      model: openai/gpt-4o-mini
+      api_key: not-a-real-provider-key
+      api_base: http://127.0.0.1:9999/v1
+      timeout: 2
+    model_info:
+      id: deliberately-unavailable-backend
+
+router_settings:
+  routing_strategy: simple-shuffle
+  num_retries: 0
+  fallbacks:
+    - failover-demo:
+        - banking-demo

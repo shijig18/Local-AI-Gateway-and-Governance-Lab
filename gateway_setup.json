@@ -1,0 +1,52 @@
+{
+  "teams": [
+    {
+      "alias": "Customer Support",
+      "models": ["banking-demo", "failover-demo"],
+      "max_budget": 0.02,
+      "budget_duration": null,
+      "rpm_limit": 4
+    },
+    {
+      "alias": "Risk Analysis",
+      "models": ["risk-demo"],
+      "max_budget": 0.02,
+      "budget_duration": null,
+      "rpm_limit": 4
+    }
+  ],
+  "keys": [
+    {
+      "alias": "banking-demo-app",
+      "env_var": "LITELLM_VIRTUAL_KEY",
+      "team": null,
+      "models": ["banking-demo"],
+      "rpm_limit": 2,
+      "max_budget": 0.01
+    },
+    {
+      "alias": "customer-support-app",
+      "env_var": "CUSTOMER_SUPPORT_API_KEY",
+      "team": "Customer Support",
+      "models": ["banking-demo", "failover-demo"],
+      "rpm_limit": 2,
+      "max_budget": null
+    },
+    {
+      "alias": "customer-support-reporting",
+      "env_var": "CUSTOMER_SUPPORT_REPORTING_KEY",
+      "team": "Customer Support",
+      "models": ["banking-demo"],
+      "rpm_limit": null,
+      "max_budget": null
+    },
+    {
+      "alias": "risk-analysis-app",
+      "env_var": "RISK_ANALYSIS_API_KEY",
+      "team": "Risk Analysis",
+      "models": ["risk-demo"],
+      "rpm_limit": null,
+      "max_budget": null
+    }
+  ]
+}
